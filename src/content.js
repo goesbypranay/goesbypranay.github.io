@@ -40,14 +40,16 @@ export const skills = [
 
 export const profiles = [
   { name: 'Instagram', handle: '@goesbypranay', url: 'https://www.instagram.com/goesbypranay/' },
-  { name: 'Reddit', handle: 'u/pranay624', url: 'https://www.reddit.com/user/pranay624/' },
-  { name: 'Facebook', url: 'https://www.facebook.com/bypranay' },
-  { name: 'X (Twitter)', handle: '@prana_y_', url: 'https://x.com/prana_y_' },
+  { name: 'Reddit', handle: 'Open Reddit', url: 'https://www.reddit.com/user/pranay624/' },
+  { name: 'Facebook', handle: 'View page', url: 'https://www.facebook.com/bypranay' },
+  { name: 'X (Twitter)', handle: 'View profile', url: 'https://x.com/prana_y_' },
   { name: 'LinkedIn', handle: 'View profile', url: 'https://www.linkedin.com/in/pranay-kumar-88b912325/' },
-  { name: 'GitHub', handle: '@goesbypranay', url: 'https://github.com/goesbypranay' },
-  { name: 'Threads', handle: '@goesbypranay', url: 'https://www.threads.com/@goesbypranay' },
-  { name: 'Telegram', url: 'https://t.me/bypranay' },
+  { name: 'GitHub', handle: 'Open GitHub', url: 'https://github.com/goesbypranay' },
+  { name: 'Threads', handle: 'Open Threads', url: 'https://www.threads.com/@goesbypranay' },
+  { name: 'Telegram', handle: 'Open Group', url: 'https://t.me/bypranay' },
   { name: 'Discord', handle: 'bypranay', action: 'copy' },
   { name: 'WhatsApp', action: 'notice', message: 'I’m not available on WhatsApp right now. Thanks for understanding!' },
-  { name: 'Bluesky', handle: '@bypranay.bsky.social', url: 'https://bsky.app/profile/bypranay.bsky.social' },
+  { name: 'Bluesky', handle: 'View Bluesky profile', url: 'https://bsky.app/profile/bypranay.bsky.social' },
+  { name: 'Substack', handle: 'Open Substack', url: 'https://substack.com/@goesbypranay' },
+
 ];
