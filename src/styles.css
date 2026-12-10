@@ -834,7 +834,7 @@ h2 {
   overflow-wrap: anywhere;
 }
 
-.profile-list a {
+.profile-list :is(a, button) {
   display: grid;
   grid-template: "name arrow" "handle arrow" / minmax(0, 1fr) auto;
   align-content: center;
@@ -845,7 +845,7 @@ h2 {
   transition: transform .15s ease, box-shadow .15s ease;
 }
 
-.profile-list li:nth-child(even) > a { background: #e9e0ef; }
+.profile-list li:nth-child(even) > :is(a, button) { background: #e9e0ef; }
 .profile-list a > span:first-child { grid-area: name; }
 
 .profile-list a::after {
@@ -1082,7 +1082,7 @@ h2 {
 }
 
 @media (max-width: 23rem) {
-  .profile-list li:has(> a) { grid-column: 1 / -1; }
+  .profile-list li:has(> :is(a, button)) { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1099,3 +1099,13 @@ h2 {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+.profile-list button {
+  width: 100%;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.profile-list button::after { content: "…" / ""; }
+.profile-list button[data-action="copy"]::after { content: "⧉" / ""; }
