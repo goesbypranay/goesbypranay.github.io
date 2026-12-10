@@ -91,8 +91,14 @@ function App() {
         <div className="hero-copy">
           <p className="eyebrow hero-label">Tinkerer</p>
           <h1 id="intro">I’ve always liked figuring out how things work<span>.</span></h1>
+          <details className="project-details hero-details">
+          <summary>
+            A little about me
+           <span className="disclosure-icon" aria-hidden="true" />
+          </summary>
           <p className="hero-intro">I’m Pranay. I started out poking around in phone settings. When I started looking for ways to earn online, I tried surveys first, then got into making content, blogging, and eventually building websites. I used AI to get my first sites up quickly. These days, I’m learning how the code works and how to write the logic for my own projects. I’ve also finally made a habit of reading books, starting with psychology, economics, and human behaviour.</p>
-          <div className="hero-actions">
+          </details>
+            <div className="hero-actions">
             <a href="#projects" className="primary-link">Explore my work</a>
             <a href={journeyPath} className="text-link">About my journey</a>
           </div>
