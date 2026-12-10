@@ -30,28 +30,55 @@ function Project({ project }) {
 }
 
 function Profiles() {
+  const [feedback, setFeedback] = useState({});
+
+  async function handleAction({ name, handle, action, message }) {
+    let text = message;
+
+    if (action === 'copy') {
+      try {
+        await navigator.clipboard.writeText(handle);
+        text = `Copied ${handle}.`;
+      } catch {
+        text = `Find me on Discord as ${handle}.`;
+      }
+    }
+
+    setFeedback(previous => ({ ...previous, [name]: text }));
+  }
+
   return (
     <section className="wrap profiles-section" id="profiles" tabIndex={-1} aria-labelledby="profiles-heading">
       <h2 id="profiles-heading">Find me online</h2>
       <ul className="profile-list">
-        {profiles.map(({ name, handle, url }) => (
-          <li key={name}>
-            {url ? (
-              <a className="profile-tile" href={url} target="_blank" rel="noopener noreferrer">
-                <span>{name}</span>
-                <span className="profile-handle">{handle || 'Open profile'}</span>
-                <span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            ) : (
-              <div className="profile-tile profile-unlinked">{name}</div>
-            )}
-          </li>
-        ))}
+        {profiles.map(profile => {
+          const { name, handle, url, action } = profile;
+
+          return (
+            <li key={name}>
+              {url ? (
+                <a className="profile-tile" href={url} target="_blank" rel="noopener noreferrer">
+                  <span>{name}</span>
+                  <span className="profile-handle">{handle || 'Open profile'}</span>
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              ) : action ? (
+                <button className="profile-tile" type="button" data-action={action} onClick={() => handleAction(profile)}>
+                  <span>{name}</span>
+                  <span className="profile-handle" aria-live="polite">
+                    {feedback[name] || (handle ? `Copy ${handle}` : 'Check availability')}
+                  </span>
+                </button>
+              ) : (
+                <div className="profile-tile profile-unlinked">{name}</div>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
 }
-
 function App() {
   useEffect(() => {
     const section = document.getElementById(window.location.hash.slice(1));
