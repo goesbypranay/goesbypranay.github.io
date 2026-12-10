@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { profiles, projects, skills } from './content.js';
 import { journeyPath, SiteLayout } from './site-layout.jsx';
