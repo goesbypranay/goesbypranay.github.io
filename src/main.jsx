@@ -50,6 +50,7 @@ function Profiles() {
   return (
     <section className="wrap profiles-section" id="profiles" tabIndex={-1} aria-labelledby="profiles-heading">
       <h2 id="profiles-heading">Find me online</h2>
+      <p className="section-intro">Got a project in mind or a question about something I’ve built? I’m usually on Reddit or X (Twitter).</p>
       <ul className="profile-list">
         {profiles.map(profile => {
           const { name, handle, url, action } = profile;
@@ -111,22 +112,34 @@ function App() {
         </div>
       </section>
       <section className="wrap projects-section" id="projects" tabIndex={-1} aria-labelledby="projects-heading">
-        <h2 id="projects-heading">Projects</h2>
-        {projects.map((project) => <Project key={project.id} project={project} />)}
-      </section>
-      <section className="skills-section" id="skills" tabIndex={-1} aria-labelledby="skills-heading">
-        <div className="wrap skills-inner">
-          <h2 id="skills-heading">Skills</h2>
-          <dl className="skills-list">
-            {skills.map(({ name, description }) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{description}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+  <header className="section-heading">
+    <h2 id="projects-heading">Projects</h2>
+    <p className="section-intro">A few things I’ve built in my spare time, from my own experiments to a tool I helped a friend put online.</p>
+  </header>
+  {projects.map((project) => <Project key={project.id} project={project} />)}
+</section>
+
+<section className="skills-section" id="skills" tabIndex={-1} aria-labelledby="skills-heading">
+  <div className="wrap skills-inner">
+    <header>
+      <h2 id="skills-heading">Skills</h2>
+      <p className="section-intro">Things I’ve picked up while trying to understand how the internet works.</p>
+    </header>
+    <ul className="skills-list">
+      {skills.map(({ name, description }) => (
+        <li key={name}>
+          <details className="project-details skill-details">
+            <summary>
+              {name}
+              <span className="disclosure-icon" aria-hidden="true" />
+            </summary>
+            <p>{description}</p>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
       <Profiles />
     </SiteLayout>
   );
