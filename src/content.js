@@ -1,26 +1,5 @@
 export const projects = [
-  {
-    id: 'text-editor',
-    title: 'WhatsApp Text Editor',
-    role: 'Personal project',
-    summary: 'A browser tool for formatting WhatsApp messages. Select a piece of text, apply a style, and preview it before pasting it into a chat.',
-    work: 'I built the editor and its Blogger theme. The main interaction was getting the formatting controls to work on text the user had already selected.',
-    stack: ['JavaScript', 'HTML & CSS', 'Blogger'],
-    url: 'https://whatsapptexteditor.blogspot.com/',
-    linkLabel: 'Open text editor',
-    media: [],
-  },
-  {
-    id: 'content-checker',
-    title: 'Low Value Content Checker',
-    role: 'Frontend for a friend’s project',
-    summary: 'A frontend for a website review tool, from entering a URL to reading sample findings and exporting a PDF.',
-    work: 'I built the interface in vanilla JavaScript, added the language selector and PDF export, and deployed the static site. The results shown in this version are sample data.',
-    stack: ['JavaScript', 'Vite', 'jsPDF'],
-    url: 'https://www.lowvaluecontentchecker.online/',
-    linkLabel: 'Open checker',
-    media: [],
-  },
+  
   {
     id: 'relaxing-page',
     title: 'Relaxing Page',
@@ -44,7 +23,7 @@ export const projects = [
     ],
   },
   {
-    id: '#### World',
+    id: 'ashima-nash',
     title: '#### World',
     role: 'Facebook publishing · 2026',
     summary: 'A separate Facebook page I started around April 2026. Its Insights dashboard showed one million views in a 28-day period.',
@@ -66,7 +45,15 @@ export const projects = [
     summary: 'A small finance blog I published on my own domain. It was where I learned what goes into running a site beyond writing the posts.',
     work: 'I set up the domain, wrote and published seven posts, checked Search Console, and worked through the AdSense review process. I eventually stopped updating the blog because it earned very little.',
     stack: ['Writing', 'Web publishing', 'Search Console', 'AdSense'],
-    media: [],
+     media: [
+      {
+        type: 'image',
+        src: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhO5eb-Npg-NteOrkj_XNg0lfjuqyr6dxMwG68fDcFuwtgYjjqWM_7NoYQYcEzrZsXH3PWYveD83wKPykhmPuIiRhR4JajfYnP1qij8UQ2uFCJ3qVhP2VM652-Gvt-oLwSyDwsZ-WdSVeXVj9OetpSJ0nFH3AMC43HowsBxyxErxeZ2FyMo0D5dNopjfLU/s2312/1000195915.jpg',
+        alt: 'Google email confirming AdSense account approval.',
+        caption: 'AdSense account approval email',
+        crop: 'approval',
+      },
+    ],
   },
 ];
 
