@@ -758,15 +758,24 @@ h2 {
 }
 
 .gallery-media[data-crop='approval'] {
-  width: min(100%, 23rem);
-  aspect-ratio: 7 / 6;
+  width: min(100%, 16rem);
+  aspect-ratio: 1080 / 2312;
   background: #131416;
   color: var(--paper);
 }
 
-.gallery-media[data-crop='approval'] img {
-  object-fit: cover;
-  object-position: top;
+.gallery-media[data-crop='approval']:has(> img)::after {
+  content: 'Publisher ID hidden';
+  position: absolute;
+  z-index: 1;
+  inset: 42% 26% 50.4% 16%;
+  display: grid;
+  place-items: center;
+  border-radius: .3rem;
+  background: #232327;
+  color: #e5e5eb;
+  font-size: .7rem;
+  pointer-events: none;
 }
 
 .gallery-frame figcaption {
