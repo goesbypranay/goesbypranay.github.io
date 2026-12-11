@@ -13,16 +13,18 @@ function Project({ project }) {
         <p className="eyebrow">{project.role}</p>
         <h3 id={project.id}>{project.title}</h3>
         <p className="project-summary">{project.summary}</p>
-        <ul className="tech-list" aria-label="Technologies">
+        <ul className="tech-list" aria-label="Tools and topics">
           {project.stack.map((item) => <li key={item}>{item}</li>)}
         </ul>
         <details className="project-details">
           <summary>My work<span className="disclosure-icon" aria-hidden="true" /></summary>
           <p>{project.work}</p>
         </details>
-        <a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer">
-          {project.linkLabel}<span className="visually-hidden"> (opens in a new tab)</span>
-        </a>
+        {project.url && (
+          <a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer">
+            {project.linkLabel}<span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        )}
       </div>
       {hasMedia && <ProjectGallery project={project} />}
     </article>
@@ -80,6 +82,7 @@ function Profiles() {
     </section>
   );
 }
+
 function App() {
   useEffect(() => {
     const section = document.getElementById(window.location.hash.slice(1));
@@ -93,13 +96,13 @@ function App() {
           <p className="eyebrow hero-label">Tinkerer</p>
           <h1 id="intro">I’ve always liked figuring out how things work<span>.</span></h1>
           <details className="project-details hero-details">
-          <summary>
-            A little about me
-           <span className="disclosure-icon" aria-hidden="true" />
-          </summary>
-          <p className="hero-intro">I’m Pranay. I started out poking around in phone settings. When I started looking for ways to earn online, I tried surveys first, then got into making content, blogging, and eventually building websites. I used AI to get my first sites up quickly. These days, I’m learning how the code works and how to write the logic for my own projects. I’ve also finally made a habit of reading books, starting with psychology, economics, and human behaviour.</p>
+            <summary>
+              A little about me
+              <span className="disclosure-icon" aria-hidden="true" />
+            </summary>
+            <p className="hero-intro">I’m Pranay. I started out poking around in phone settings. When I started looking for ways to earn online, I tried surveys first, then got into making content, blogging, and eventually building websites. I used AI to get my first sites up quickly. These days, I’m learning how the code works and how to write the logic for my own projects. I’ve also finally made a habit of reading books, starting with psychology, economics, and human behaviour.</p>
           </details>
-            <div className="hero-actions">
+          <div className="hero-actions">
             <a href="#projects" className="primary-link">Explore my work</a>
             <a href={journeyPath} className="text-link">About my journey</a>
           </div>
@@ -111,35 +114,36 @@ function App() {
           </picture>
         </div>
       </section>
-      <section className="wrap projects-section" id="projects" tabIndex={-1} aria-labelledby="projects-heading">
-  <header className="section-heading">
-    <h2 id="projects-heading">Projects</h2>
-    <p className="section-intro">A few things I’ve built in my spare time, from my own experiments to a tool I helped a friend put online.</p>
-  </header>
-  {projects.map((project) => <Project key={project.id} project={project} />)}
-</section>
 
-<section className="skills-section" id="skills" tabIndex={-1} aria-labelledby="skills-heading">
-  <div className="wrap skills-inner">
-    <header>
-      <h2 id="skills-heading">Skills</h2>
-      <p className="section-intro">Things I’ve picked up while trying to understand how the internet works.</p>
-    </header>
-    <ul className="skills-list">
-      {skills.map(({ name, description }) => (
-        <li key={name}>
-          <details className="project-details skill-details">
-            <summary>
-              {name}
-              <span className="disclosure-icon" aria-hidden="true" />
-            </summary>
-            <p>{description}</p>
-          </details>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
+      <section className="wrap projects-section" id="projects" tabIndex={-1} aria-labelledby="projects-heading">
+        <header className="section-heading">
+          <h2 id="projects-heading">Projects</h2>
+                    <p className="section-intro">A finance blog I built and two Facebook pages I ran.</p>
+        </header>
+        {projects.map((project) => <Project key={project.id} project={project} />)}
+      </section>
+
+      <section className="skills-section" id="skills" tabIndex={-1} aria-labelledby="skills-heading">
+        <div className="wrap skills-inner">
+          <header>
+            <h2 id="skills-heading">Skills</h2>
+            <p className="section-intro">Things I’ve picked up while trying to understand how the internet works.</p>
+          </header>
+          <ul className="skills-list">
+            {skills.map(({ name, description }) => (
+              <li key={name}>
+                <details className="project-details skill-details">
+                  <summary>
+                    {name}
+                    <span className="disclosure-icon" aria-hidden="true" />
+                  </summary>
+                  <p>{description}</p>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <Profiles />
     </SiteLayout>
   );

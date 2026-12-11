@@ -39,19 +39,22 @@ function Journey() {
             felt like I understood enough about blogging to do something with it.
           </p>
           <p>
-            Eventually, I bought a domain and started publishing posts. Some of them were about
-            things I barely understood myself. A few months later, the site was approved for
-            AdSense. Around the same time, my Facebook reels reached 22 million views in a month,
-            and a new YouTube channel reached about 4,000 subscribers and 200,000 views with 15
-            videos. It was monetised within 20 days. On day 25, I had five dollars in the
-            dashboard. I remember both numbers.
+            Eventually, I bought a domain and published seven posts on a finance blog called
+            Financial Fire. Some of the posts were about things I barely understood myself. I
+            submitted the site to AdSense and got an email saying it needed work. It was approved
+            later, but the ads brought in very little, and I eventually stopped writing for it.
           </p>
           <p>
-            The blog earned very little from the traffic it got, and I eventually stopped writing
-            for it. In March 2025, I lost the YouTube and Facebook accounts to someone who
-            offered to buy them and then disappeared. I kept my old Google account when someone
-            offered to buy the AdSense account tied to it. I’d had that Gmail since 2011. There
-            was too much of my life in it. The AdSense account was eventually deactivated.
+            I was also publishing videos from my phone. Between 5 February and 4 March 2025,{' '}
+            <a href="/#relaxing-page">Relaxing Page</a> recorded 20 million views on Facebook,
+            almost all from Reels. A YouTube channel I ran passed 3,000 subscribers. I edited
+            third-party clips, handled the uploads, and learned how much a title or thumbnail
+            could change what people clicked. Seeing almost no estimated earnings on Facebook
+            after all those views made me think harder about how platforms pay.
+          </p>
+          <p>
+            Later in 2025, I lost access to the Facebook and YouTube accounts after trying to
+            sell them. The AdSense account for the blog was eventually deactivated.
           </p>
           <p>
             Around the middle of 2025, I built a website with Lovable to try again with AdSense.
@@ -63,10 +66,11 @@ function Journey() {
           <p>
             A childhood friend lent me his laptop for 14 days. His parents were against lending it
             out, so for those two weeks he had to find reasons to be out of the house and hope
-            nobody asked where the laptop was. I finished the site, the client liked it, and we
-            stayed in touch. My friend lent me the laptop several more times that year. In those
-            stretches I learned how domains, hosting, code, and the things I already knew from
-            blogging fit together. Those were some of the fastest months of learning I can remember.
+            nobody asked where the laptop was. I made an early version for the client, and my
+            collaborator handled the final WordPress build. My friend lent me the laptop several
+            more times that year. In those stretches I learned how domains, hosting, code, and the
+            things I already knew from blogging fit together. Those were some of the fastest
+            months of learning I can remember.
           </p>
           <p>
             The client later offered to buy me a computer. He originally suggested a laptop, but
@@ -76,9 +80,14 @@ function Journey() {
             I finally had a computer I could sit down at whenever I wanted.
           </p>
           <p>
-            I spent much of the first half of 2026 working on client projects when they came up
-            and making sense of everything I’d learned in a rush. In August, I started studying
-            HTML, CSS, and JavaScript seriously. I’d already shipped websites with the help of AI.
+            Around April 2026, I started a separate Facebook page called{' '}
+            <a href="/#ashima-nash">Ashima Nash</a>. Its dashboard showed one million views
+            over 28 days.
+          </p>
+          <p>
+            I was also taking on client projects when they came up and making sense of everything
+            I’d learned in a rush. In August, I started studying HTML, CSS, and JavaScript
+            seriously. I’d already shipped websites with the help of AI.
             Now I wanted to be able to sit down with a blank JavaScript file and write the logic
             for a whole page myself. I still go down the occasional rabbit hole. One recent one
             started with wondering what an image file looks like when you open it and read the
