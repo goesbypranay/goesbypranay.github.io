@@ -119,45 +119,88 @@ export function ProjectGallery({ project }) {
   const { media, title } = project;
   const [selected, setSelected] = useState(0);
   const track = useRef(null);
+  const drag = useRef(null);
+  const multiple = media.length > 1;
 
   function select(index) {
     const scroller = track.current;
-    if (!scroller || index < 0 || index >= media.length) return;
+    const slide = scroller?.children[index];
+    if (!slide) return;
+
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     scroller.scrollTo({
-      left: scroller.clientWidth * index,
-      behavior: reducedMotion ? 'instant' : 'smooth',
+      left: slide.offsetLeft - scroller.children[0].offsetLeft,
+      behavior: reducedMotion ? 'auto' : 'smooth',
     });
   }
 
   function updateSelection(event) {
+    if (!multiple) return;
+
     const scroller = event.currentTarget;
-    if (!scroller.clientWidth) return;
-    const index = Math.round(scroller.scrollLeft / scroller.clientWidth);
+    const step = scroller.children[1].offsetLeft - scroller.children[0].offsetLeft;
+    if (step <= 0) return;
+
+    const index = Math.round(scroller.scrollLeft / step);
     setSelected(Math.min(media.length - 1, Math.max(0, index)));
   }
 
   function moveWithKey(event) {
     if (event.target !== event.currentTarget) return;
+
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       select(selected + (event.key === 'ArrowLeft' ? -1 : 1));
     }
   }
 
+  function startDrag(event) {
+    if (!multiple || event.pointerType !== 'mouse' || event.button !== 0) return;
+    if (event.target.closest('a, button, video, iframe')) return;
+
+    const scroller = event.currentTarget;
+    drag.current = { x: event.clientX, left: scroller.scrollLeft, index: selected };
+    scroller.dataset.dragging = 'true';
+    scroller.setPointerCapture(event.pointerId);
+  }
+
+  function moveDrag(event) {
+    if (drag.current) {
+      event.currentTarget.scrollLeft = drag.current.left + drag.current.x - event.clientX;
+    }
+  }
+
+  function endDrag(event) {
+    const start = drag.current;
+    if (!start) return;
+
+    drag.current = null;
+    delete event.currentTarget.dataset.dragging;
+
+    const distance = start.x - event.clientX;
+    const step = event.type === 'pointerup' && Math.abs(distance) >= 36 ? Math.sign(distance) : 0;
+    select(Math.min(media.length - 1, Math.max(0, start.index + step)));
+  }
+
   return (
     <section className="project-gallery" aria-label={`${title} gallery`}>
       <div className="gallery-header">
-        <h4>Project gallery</h4>
-        {media.length > 1 && <p className="gallery-count" aria-live="polite">{selected + 1} / {media.length}</p>}
+        <h4>Evidence</h4>
       </div>
       <ol
         className="gallery-track"
+        data-multiple={multiple}
         aria-label="Project screenshots and videos"
-        tabIndex={media.length > 1 ? 0 : undefined}
+        tabIndex={multiple ? 0 : undefined}
         ref={track}
         onScroll={updateSelection}
         onKeyDown={moveWithKey}
+        onPointerDown={startDrag}
+        onPointerMove={moveDrag}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onLostPointerCapture={endDrag}
+        onDragStart={event => event.preventDefault()}
       >
         {media.map((item, index) => (
           <li key={`${item.src}-${index}`}>
@@ -166,24 +209,34 @@ export function ProjectGallery({ project }) {
                 <BloggerVideo item={item} active={index === selected} />
               ) : (
                 <>
-                  <div className="gallery-media">
+                  <div className="gallery-media" data-crop={item.crop}>
                     <MediaFile item={item} active={index === selected} />
                   </div>
-                  {item.caption && <figcaption>{item.caption}</figcaption>}
+                  {(item.caption || (item.type === 'image' && !item.crop)) && (
+                    <figcaption>
+                      {item.caption && <span>{item.caption}</span>}
+                      {item.type === 'image' && !item.crop && (
+                        <a href={item.src} target="_blank" rel="noopener noreferrer">View full size</a>
+                      )}
+                    </figcaption>
+                  )}
                 </>
               )}
             </figure>
           </li>
         ))}
       </ol>
-      {media.length > 1 && (
-        <div className="gallery-actions">
-          <button className="gallery-button" type="button" onClick={() => select(selected - 1)} disabled={selected === 0}>
-            Previous
-          </button>
-          <button className="gallery-button" type="button" onClick={() => select(selected + 1)} disabled={selected === media.length - 1}>
-            Next
-          </button>
+      {multiple && (
+        <div className="gallery-dots" role="group" aria-label="Choose gallery item">
+          {media.map((item, index) => (
+            <button
+              key={`${item.src}-${index}`}
+              type="button"
+              aria-label={`Show item ${index + 1} of ${media.length}`}
+              aria-current={index === selected ? 'true' : undefined}
+              onClick={() => select(index)}
+            />
+          ))}
         </div>
       )}
     </section>
