@@ -4,6 +4,7 @@ function proof(file, path, height, caption, masks = []) {
   return {
     type: 'image',
     src: `${blogger}${path}/${file}.jpg`,
+    previewSrc: `${blogger}${path.replace(/\/s\d+$/, '/w480')}/${file}.jpg`,
     aspectRatio: `1080 / ${height}`,
     alt: caption,
     caption,
