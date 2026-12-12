@@ -49,15 +49,25 @@ function MediaFile({ item, active }) {
           onError={handleError}
         />
       ) : (
-        <img
-          key={source}
-          src={source}
-          alt={item.alt || ''}
-          loading="lazy"
-          decoding="async"
-          onLoad={() => setStatus('idle')}
-          onError={handleError}
-        />
+        <>
+          <img
+            key={source}
+            src={source}
+            alt={item.alt || ''}
+            loading="lazy"
+            decoding="async"
+            onLoad={() => setStatus('idle')}
+            onError={handleError}
+          />
+          {item.masks?.map(([left, top, width, height]) => (
+            <span
+              key={`${left}-${top}`}
+              className="gallery-privacy-mask"
+              aria-hidden="true"
+              style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }}
+            />
+          ))}
+        </>
       )}
       {status === 'loading' && <p className="gallery-loading" role="status">Loading {mediaName}…</p>}
     </>
@@ -209,13 +219,13 @@ export function ProjectGallery({ project }) {
                 <BloggerVideo item={item} active={index === selected} />
               ) : (
                 <>
-                  <div className="gallery-media" data-crop={item.crop}>
+                  <div className="gallery-media" style={item.aspectRatio ? { aspectRatio: item.aspectRatio } : undefined}>
                     <MediaFile item={item} active={index === selected} />
                   </div>
-                  {(item.caption || (item.type === 'image' && !item.crop)) && (
+                  {(item.caption || (item.type === 'image' && !item.masks?.length)) && (
                     <figcaption>
                       {item.caption && <span>{item.caption}</span>}
-                      {item.type === 'image' && !item.crop && (
+                      {item.type === 'image' && !item.masks?.length && (
                         <a href={item.src} target="_blank" rel="noopener noreferrer">View full size</a>
                       )}
                     </figcaption>
