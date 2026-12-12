@@ -523,8 +523,6 @@ h2 {
   border-bottom: 1px solid var(--line);
 }
 
-
-
 .project h3 {
   color: var(--project-ink);
   font-size: clamp(1.9rem, 4vw, 3.55rem);
@@ -634,7 +632,7 @@ h2 {
 
 .project[data-gallery='false'] :is(.project-summary, .project-details) { max-width: 36rem; }
 
-.project[data-project='ashima-nash'] {
+.project[data-project='asmr-world'] {
   --project-ink: #453764;
   --project-wash: #ece7f3;
   --project-line: #9a8bb1;
@@ -757,16 +755,11 @@ h2 {
   object-fit: contain;
 }
 
-.gallery-media[data-crop='approval'] {
-  width: min(100%, 23rem);
-  aspect-ratio: 7 / 6;
-  background: #131416;
-  color: var(--paper);
-}
-
-.gallery-media[data-crop='approval'] img {
-  object-fit: cover;
-  object-position: top;
+.gallery-privacy-mask {
+  position: absolute;
+  z-index: 1;
+  background: #252529;
+  pointer-events: none;
 }
 
 .gallery-frame figcaption {
@@ -813,8 +806,16 @@ h2 {
 
 .gallery-dots {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   margin-top: -.35rem;
+}
+
+@media (max-width: 42rem) {
+  .gallery-dots {
+    max-width: 13.75rem;
+    margin-inline: auto;
+  }
 }
 
 .gallery-dots button {
@@ -1198,10 +1199,7 @@ h2 {
 
   .project { padding-block: 1.75rem; }
 
-
-
-
- .projects-section > .section-heading { padding-bottom: 1.35rem; }
+  .projects-section > .section-heading { padding-bottom: 1.35rem; }
 }
 
 @media (max-width: 23rem) {
