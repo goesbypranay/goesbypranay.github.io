@@ -47,7 +47,9 @@ function Journey() {
           <p>
             I was also publishing videos from my phone. Between 5 February and 4 March 2025,{' '}
             <a href="/#relaxing-page">Relaxing Page</a> recorded 20 million views on Facebook,
-            almost all from Reels. A YouTube channel I ran passed 3,000 subscribers. I edited
+                        almost all from Reels. My <a href="/#coconut-youtube">YouTube channel</a> passed 3,000
+            subscribers, and some of my <a href="/#instagram-reels">Instagram Reels</a> reached
+            hundreds of thousands of views. I edited. A YouTube channel I ran passed 3,000 subscribers. I edited
             third-party clips, handled the uploads, and learned how much a title or thumbnail
             could change what people clicked. Seeing almost no estimated earnings on Facebook
             after all those views made me think harder about how platforms pay.
