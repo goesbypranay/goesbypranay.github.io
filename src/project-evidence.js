@@ -39,7 +39,13 @@ export const coconut = [
 ];
 
 export const financialFire = [
-  proof('1000195915', 'AVvXsEhO5eb-Npg-NteOrkj_XNg0lfjuqyr6dxMwG68fDcFuwtgYjjqWM_7NoYQYcEzrZsXH3PWYveD83wKPykhmPuIiRhR4JajfYnP1qij8UQ2uFCJ3qVhP2VM652-Gvt-oLwSyDwsZ-WdSVeXVj9OetpSJ0nFH3AMC43HowsBxyxErxeZ2FyMo0D5dNopjfLU/s2312', 2312, 'Google AdSense account approval email'),
+   proof(
+    '1000195915',
+    'AVvXsEhO5eb-Npg-NteOrkj_XNg0lfjuqyr6dxMwG68fDcFuwtgYjjqWM_7NoYQYcEzrZsXH3AMC43HowsBxyxErxeZ2FyMo0D5dNopjfLU/s2312',
+    2312,
+    'Google AdSense account approval email',
+    [[16, 42, 58, 7.6]],
+  ),
   proof('1000205312', 'AVvXsEikiDrJZi28fhP9fbid1eXfpXVM4NiqpCLamxbj4Wwf6dyHYWe-UMWb70wJztldKjN2Z70moXBUfyRLIvvGWPhm3aW1IEKIbOC10C6jHUzxfHu3z1mtkTf-LtOz0axY3Zt-8Jra6cHnITkHUnMY0c3BbcMqie2hFzzpu-5sO7oGWKGIS9xyz_JC_G1eAag/s2400', 2400, 'Earlier AdSense site review asking for changes to Financial Fire'),
   proof('1000199559', 'AVvXsEhoMEWYaDnKGOlQRDZ3fgo7eG8AKvLLWvXUy3Kz1F7ujBGw5wSdo6wrcQS47MvUCvV1pxmPpBjaWoZYnnZ4jMFRV2vO8f_K9uB9hausnA_e899JBMDvs-nzfAg8rNs1UeH6HDfjBzKJQAt7lYHUJX9Cp-FcdL_LY4Ky7eHw-UB2QP_jB1Q5orhcFkjdAjg/s2400', 2400, 'AdSense home · US$0.53 in estimated earnings for the month so far'),
   proof('1000199560', 'AVvXsEgPhQvkILNbBif2pAuHw2de3E1plTr1ToV0CS_HAwjunQ66U0mxHw8SlSb59MpKKn47pjiH9FeHyXufS28NsojICsri7-GhTZA2EiDI0GZRnIgi87I4rrSJEs5UC1tQC-zYVMUN8_IQu6fi85qbjsg3VQbnZJdErmGXsjegJtu82V5vWUhCeAiCIDPuVus/s2400', 2400, 'AdSense performance · about 1,010 page views and 1,280 ad impressions over three months'),
