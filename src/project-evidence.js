@@ -4,6 +4,7 @@ function proof(file, path, height, caption, masks = []) {
   return {
     type: 'image',
     src: `${blogger}${path}/${file}.jpg`,
+    previewSrc: `${blogger}${path.replace(/\/s\d+$/, '/w480')}/${file}.jpg`,
     aspectRatio: `1080 / ${height}`,
     alt: caption,
     caption,
@@ -39,9 +40,12 @@ export const coconut = [
 ];
 
 export const financialFire = [
-   proof(
+     proof(
     '1000195915',
-    'AVvXsEhO5eb-Npg-NteOrkj_XNg0lfjuqyr6dxMwG68fDcFuwtgYjjqWM_7NoYQYcEzrZsXH3AMC43HowsBxyxErxeZ2FyMo0D5dNopjfLU/s2312',
+    'AVvXsEhO5eb-Npg-NteOrkj_XNg0lfjuqyr6dxMwG68fDcFuwtgYjjqWM_7N' +
+      'oYQYcEzrZsXH3PWYveD83wKPykhmPuIiRhR4JajfYnP1qij8UQ2uFCJ3qVhP' +
+      '2VM652-Gvt-oLwSyDwsZ-WdSVeXVj9OetpSJ0nFH3AMC43HowsBxyxErxeZ2' +
+      'FyMo0D5dNopjfLU/s2312',
     2312,
     'Google AdSense account approval email',
     [[16, 42, 58, 7.6]],

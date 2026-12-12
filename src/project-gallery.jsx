@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-function MediaFile({ item, active }) {
-  const [source, setSource] = useState(item.src);
-  const [status, setStatus] = useState('idle');
-  const video = useRef(null);
+function MediaFile({ item, active, requested }) {
   const isVideo = item.type === 'video';
+  const primarySource = item.previewSrc || item.src;
+  const fallbackSource = item.previewSrc ? item.src : item.fallbackSrc;
+  const [source, setSource] = useState(primarySource);
+  const [status, setStatus] = useState(isVideo ? 'idle' : 'pending');
+  const video = useRef(null);
   const mediaName = isVideo ? 'video' : 'photo';
 
   useEffect(() => {
@@ -12,15 +14,15 @@ function MediaFile({ item, active }) {
   }, [active]);
 
   function handleError() {
-    if (source === item.src && item.fallbackSrc && item.fallbackSrc !== item.src) {
-      setSource(item.fallbackSrc);
+    if (source === primarySource && fallbackSource && fallbackSource !== primarySource) {
+      setSource(fallbackSource);
       return;
     }
     setStatus('failed');
   }
 
   function reload() {
-    setSource(item.src);
+    setSource(primarySource);
     setStatus('loading');
   }
 
@@ -52,10 +54,10 @@ function MediaFile({ item, active }) {
         <>
           <img
             key={source}
-            src={source}
             alt={item.alt || ''}
-            loading="lazy"
+            loading={requested || status === 'loading' ? 'eager' : 'lazy'}
             decoding="async"
+            src={source}
             onLoad={() => setStatus('idle')}
             onError={handleError}
           />
@@ -69,7 +71,9 @@ function MediaFile({ item, active }) {
           ))}
         </>
       )}
-      {status === 'loading' && <p className="gallery-loading" role="status">Loading {mediaName}…</p>}
+      {(status === 'loading' || (status === 'pending' && (active || requested))) && (
+        <p className="gallery-loading" role="status">Loading {mediaName}…</p>
+      )}
     </>
   );
 }
@@ -128,6 +132,7 @@ function BloggerVideo({ item, active }) {
 export function ProjectGallery({ project }) {
   const { media, title } = project;
   const [selected, setSelected] = useState(0);
+  const [requested, setRequested] = useState(null);
   const track = useRef(null);
   const drag = useRef(null);
   const multiple = media.length > 1;
@@ -137,6 +142,7 @@ export function ProjectGallery({ project }) {
     const slide = scroller?.children[index];
     if (!slide) return;
 
+    setRequested(index);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     scroller.scrollTo({
       left: slide.offsetLeft - scroller.children[0].offsetLeft,
@@ -220,7 +226,11 @@ export function ProjectGallery({ project }) {
               ) : (
                 <>
                   <div className="gallery-media" style={item.aspectRatio ? { aspectRatio: item.aspectRatio } : undefined}>
-                    <MediaFile item={item} active={index === selected} />
+                    <MediaFile
+                      item={item}
+                      active={index === selected}
+                      requested={index === requested}
+                    />
                   </div>
                   {(item.caption || (item.type === 'image' && !item.masks?.length)) && (
                     <figcaption>
