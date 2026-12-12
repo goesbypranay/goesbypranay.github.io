@@ -1,63 +1,77 @@
+import { asmrWorld, coconut, financialFire, relaxingPage } from './project-evidence.js';
+
 export const projects = [
-  
   {
     id: 'relaxing-page',
     title: 'Relaxing Page',
     role: 'Facebook publishing · 2025',
     summary: 'A Facebook page I ran from my phone. It recorded 20 million views between 5 February and 4 March 2025, almost all from Reels.',
-    work: 'I edited third-party clips, published them, and compared how posts performed in Facebook Insights. That 28-day window showed 240,653 interactions, and the page had 17,764 followers at the time. The earnings dashboard showed roughly zero for that window.',
-    stack: ['Short-form editing', 'Facebook Reels', 'Facebook Insights'],
-    media: [
-      {
-        type: 'image',
-        src: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7qLHvYYQZRcg-DhkKGB-iuCBR-ODisVhNpDk_SGAUb85YHImX-U4U47gbEdY7eMr9adNYC45jqBTGjqejsljRyqiW2QDWzcf7oAH51EWp3aDWdRUiZ4rwuBSy58W3TaqcnXGeHmlCAE-Lp2niVRaOtG40RZmXAUcLr7gzAOTdIKVgeHyqJlNq6eLRYg0/s2312/1000174698.jpg',
-        alt: 'Relaxing Page Facebook dashboard showing 20,026,589 views, of which 19,997,663 came from Reels.',
-        caption: '20.0M views, almost all from Reels · 5 Feb to 4 Mar 2025',
-      },
-      {
-        type: 'image',
-        src: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjkch36ea4gB9xOaZQvyKpbI7KB4armNPCr7cNkWz18Lc_ovRD57D4ezpe6GvhnVBsSC6V6aVHpPMP9h69I_uzH_riPwr_GUeQMUQcBa-PpW_ysB9V_GqVgNF9ofT8wn2G9z8kag6Wzya9RRoS9vBO-4Xp2uGFz52XgDdLAoeJHuGvxq_DPaerROQK_JDc/s2312/1000174697.jpg',
-        alt: 'Relaxing Page Facebook dashboard showing 240,653 interactions and 17,764 followers.',
-        caption: '240,653 interactions over 28 days and 17,764 total followers at the time',
-      },
-    ],
+    work: 'I edited and published third-party clips and tracked their performance in Facebook Insights. That 28-day window showed 240,653 interactions, and the page had 17,764 followers at the time. The earnings dashboard showed $0.00 for that window.',
+    stack: ['Facebook Reels', 'Short-form editing', 'Facebook Insights'],
+    media: relaxingPage,
   },
   {
-    id: 'ashima-nash',
-    title: '#### World',
+    id: 'asmr-world',
+    title: 'ASMR World',
     role: 'Facebook publishing · 2026',
-    summary: 'A separate Facebook page I started around April 2026. Its Insights dashboard showed one million views in a 28-day period.',
-    work: 'I handled publishing and followed engagement in Facebook Insights. In that same 28-day window, the dashboard showed 17.1K content interactions and 4.3K follows.',
-    stack: ['Social publishing', 'Audience analytics'],
-    media: [
-      {
-        type: 'image',
-        src: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjCil2XrWa7DE2G274-HL8twERhkLoLOm6t-neJKi2rEGR91ujytmpJq9tFqsLp-fYVWAobePyHNGzzOFArXs_sSg5j0-EM0wK7Kx8kteI7Gymct2p02HZVYmWT9yRn7HDHb_T_cJHtrJlCBeXO0gn-vWM555ffMwaEREdwVu60JjzKr1vGEkYKbzAi8vg/s2400/1000254131.jpg',
-        alt: 'Facebook Insights showing 1.0 million views, 17.1 thousand content interactions, and 4.3 thousand follows over 28 days.',
-        caption: '1.0M views, 17.1K content interactions and 4.3K follows · 28 days',
-      },
-    ],
+    summary: 'I started this Facebook page around April 2026. Its Insights dashboard showed one million views in a 28-day period.',
+    work: 'I handled publishing and followed engagement in Facebook Insights. That 28-day report showed 17.1K content interactions and 4.3K follows. A separate dashboard snapshot recorded 406.6K views and 1.5K net followers.',
+    stack: ['Facebook Reels', 'Social media management', 'Audience analytics'],
+    media: asmrWorld,
+  },
+  {
+    id: 'coconut-youtube',
+    title: 'Coconut',
+    role: 'YouTube publishing · 2025',
+    summary: 'I ran a YouTube channel that passed 3,000 subscribers. One 28-day Studio report showed around 120,000 views and 5,400 hours of watch time.',
+    work: 'I edited third-party clips, handled uploads, and wrote titles and made thumbnails. I used YouTube Studio to see what people clicked, how long they watched, and which countries they watched from.',
+    stack: ['YouTube Studio', 'Video publishing', 'Titles and thumbnails', 'Audience analytics'],
+    media: coconut,
+  },
+  {
+    id: 'instagram-reels',
+    title: 'Instagram Reels',
+    role: 'Instagram publishing',
+    summary: 'Several Reels I published on Instagram went viral, with individual clips reaching hundreds of thousands of views.',
+    work: 'I chose clips, edited them into short videos, and published them as Reels.',
+    stack: ['Instagram Reels', 'Short-form editing', 'Social publishing'],
   },
   {
     id: 'financial-fire',
     title: 'Financial Fire',
     role: 'Personal blog · 2025',
     summary: 'A small finance blog I published on my own domain. It was where I learned what goes into running a site beyond writing the posts.',
-    work: 'I set up the domain, wrote and published seven posts, checked Search Console, and worked through the AdSense review process. I eventually stopped updating the blog because it earned very little.',
-    stack: ['Writing', 'Web publishing', 'Search Console', 'AdSense'],
-     media: [
-      {
-        type: 'image',
-        src: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhO5eb-Npg-NteOrkj_XNg0lfjuqyr6dxMwG68fDcFuwtgYjjqWM_7NoYQYcEzrZsXH3PWYveD83wKPykhmPuIiRhR4JajfYnP1qij8UQ2uFCJ3qVhP2VM652-Gvt-oLwSyDwsZ-WdSVeXVj9OetpSJ0nFH3AMC43HowsBxyxErxeZ2FyMo0D5dNopjfLU/s2312/1000195915.jpg',
-        alt: 'Google email confirming AdSense account approval.',
-        caption: 'AdSense account approval email',
-        crop: 'approval',
-      },
-    ],
+    work: 'I set up the domain, wrote seven posts, monitored how the site appeared in Google Search, and worked through the AdSense review process. I eventually stopped updating the blog because it earned very little.',
+    stack: ['Blog writing', 'Web publishing', 'Search Console', 'AdSense'],
+    media: financialFire,
   },
 ];
 
 export const skills = [
+  {
+    name: 'Social media management',
+    description: 'I’ve managed my own Facebook pages, Instagram Reels, and a YouTube channel. I handled what to publish, the edits, the uploads, and checked how posts performed.',
+  },
+  {
+    name: 'Short-form video editing',
+    description: 'I choose clips, edit them into short videos, and publish them on Facebook and Instagram.',
+  },
+  {
+    name: 'YouTube publishing',
+    description: 'I’ve written titles, made thumbnails, and managed uploads. I use YouTube Studio to review impressions, click-through rate, and average view duration.',
+  },
+  {
+    name: 'Audience analytics',
+    description: 'I use Facebook Insights and YouTube Studio to compare reach, interactions, follows, watch time, and audience geography across reporting periods.',
+  },
+  {
+    name: 'Blog writing & web publishing',
+    description: 'I’ve written and formatted posts, set up a domain, customised a Blogger theme, and worked with WordPress.',
+  },
+  {
+    name: 'Search & monetisation tools',
+    description: 'I use Search Console to check search queries, clicks, and impressions. I’ve submitted a site for AdSense review and used its earnings and performance reports.',
+  },
   {
     name: 'Browser JavaScript',
     description: 'DOM events, text selection, live previews, and browser-side interactions.',
@@ -70,15 +84,8 @@ export const skills = [
     name: 'Build & deployment',
     description: 'Git, Vite, GitHub Pages, and Vercel. I use them to build, deploy, and update static sites.',
   },
-  {
-    name: 'Web publishing & Blog writing',
-    description: 'I’ve written and formatted posts, set up a domain, customised a Blogger theme, and worked with WordPress, Search Console, and AdSense.',
-  },
-  {
-    name: 'Video publishing & audience analytics',
-    description: 'I’ve edited short clips, written titles and made thumbnails for longer videos, and used Facebook Insights and YouTube Studio to track views, interactions, follows, and watch time.',
-  },
 ];
+
 
 export const profiles = [
   { name: 'Instagram', handle: '@goesbypranay', url: 'https://www.instagram.com/goesbypranay/' },

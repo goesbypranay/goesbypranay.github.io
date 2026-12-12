@@ -47,7 +47,9 @@ function Journey() {
           <p>
             I was also publishing videos from my phone. Between 5 February and 4 March 2025,{' '}
             <a href="/#relaxing-page">Relaxing Page</a> recorded 20 million views on Facebook,
-            almost all from Reels. A YouTube channel I ran passed 3,000 subscribers. I edited
+                        almost all from Reels. My <a href="/#coconut-youtube">YouTube channel</a> passed 3,000
+            subscribers, and some of my <a href="/#instagram-reels">Instagram Reels</a> reached
+            hundreds of thousands of views. I edited. A YouTube channel I ran passed 3,000 subscribers. I edited
             third-party clips, handled the uploads, and learned how much a title or thumbnail
             could change what people clicked. Seeing almost no estimated earnings on Facebook
             after all those views made me think harder about how platforms pay.
@@ -62,7 +64,7 @@ function Journey() {
             that I wouldn’t tell him. I did, of course. Later, when someone he knew needed a
             website, he asked if I could build it.
           </p>
-          <p className="journey-turning-point">I said yes. I still didn’t have a computer.</p>
+          <p className="journey-turning-point">I agreed even though I still didn’t have a computer.</p>
           <p>
             A childhood friend lent me his laptop for 14 days. His parents were against lending it
             out, so for those two weeks he had to find reasons to be out of the house and hope
@@ -81,7 +83,7 @@ function Journey() {
           </p>
           <p>
             Around April 2026, I started a separate Facebook page called{' '}
-            <a href="/#ashima-nash">Ashima Nash</a>. Its dashboard showed one million views
+              <a href="/#asmr-world">ASMR World</a>. Its dashboard showed one million views
             over 28 days.
           </p>
           <p>
