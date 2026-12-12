@@ -118,7 +118,7 @@ function App() {
       <section className="wrap projects-section" id="projects" tabIndex={-1} aria-labelledby="projects-heading">
         <header className="section-heading">
           <h2 id="projects-heading">Projects</h2>
-                    <p className="section-intro">A finance blog I built and two Facebook pages I ran.</p>
+                             <p className="section-intro">My work across Facebook, YouTube, Instagram, and independent web publishing.</p>
         </header>
         {projects.map((project) => <Project key={project.id} project={project} />)}
       </section>
