@@ -12,7 +12,7 @@ export const projects = [
   },
   {
     id: 'asmr-world',
-    title: 'ASMR World',
+    title: '#hidden# World',
     role: 'Facebook publishing · 2026',
     summary: 'I started this Facebook page around April 2026. Its Insights dashboard showed one million views in a 28-day period.',
     work: 'I handled publishing and followed engagement in Facebook Insights. That 28-day report showed 17.1K content interactions and 4.3K follows. A separate dashboard snapshot recorded 406.6K views and 1.5K net followers.',
@@ -21,7 +21,7 @@ export const projects = [
   },
   {
     id: 'coconut-youtube',
-    title: 'Coconut',
+    title: 'Coconut #hidden#',
     role: 'YouTube publishing · 2025',
     summary: 'I ran a YouTube channel that passed 3,000 subscribers. One 28-day Studio report showed around 120,000 views and 5,400 hours of watch time.',
     work: 'I edited third-party clips, handled uploads, and wrote titles and made thumbnails. I used YouTube Studio to see what people clicked, how long they watched, and which countries they watched from.',
@@ -97,7 +97,7 @@ export const profiles = [
   { name: 'Threads', handle: 'Open Threads', url: 'https://www.threads.com/@goesbypranay' },
   { name: 'Telegram', handle: 'Open Group', url: 'https://t.me/bypranay' },
   { name: 'Discord', handle: 'bypranay', action: 'copy' },
-  { name: 'WhatsApp', action: 'notice', message: 'I’m not available on WhatsApp right now. Thanks for understanding!' },
+  { name: 'Email', handle: 'goesbypranay@gmail.com', url: 'mailto:goesbypranay@gmail.com' },
   { name: 'Bluesky', handle: 'View Bluesky profile', url: 'https://bsky.app/profile/bypranay.bsky.social' },
   { name: 'Substack', handle: 'Open Substack', url: 'https://substack.com/@goesbypranay' },
 
