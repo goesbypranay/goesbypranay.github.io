@@ -56,14 +56,20 @@ function Profiles() {
       <ul className="profile-list">
         {profiles.map(profile => {
           const { name, handle, url, action } = profile;
+          const isEmail = url?.startsWith('mailto:');
 
           return (
             <li key={name}>
               {url ? (
-                <a className="profile-tile" href={url} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="profile-tile"
+                  href={url}
+                  target={isEmail ? undefined : '_blank'}
+                  rel={isEmail ? undefined : 'noopener noreferrer'}
+                >
                   <span>{name}</span>
                   <span className="profile-handle">{handle || 'Open profile'}</span>
-                  <span className="visually-hidden"> (opens in a new tab)</span>
+                  {!isEmail && <span className="visually-hidden"> (opens in a new tab)</span>}
                 </a>
               ) : action ? (
                 <button className="profile-tile" type="button" data-action={action} onClick={() => handleAction(profile)}>
@@ -82,7 +88,6 @@ function Profiles() {
     </section>
   );
 }
-
 function App() {
   useEffect(() => {
     const section = document.getElementById(window.location.hash.slice(1));
