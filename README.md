@@ -91,20 +91,45 @@ npx vite preview
 
 ## Add a Blog Post
 
-Create a Markdown file such as `posts/my-first-post.md`.
+1. Save a UTF-8 Markdown file in `posts/`, e.g. `posts/my-first-post.md`. The extension must be **.md**, not .md.txt. On Windows enable file-name extensions in Explorer or use Save As → All files.
+2. Upload the optional cover image to `public/blog-images/my-first-post.webp`. Recommended size: 1200 × 675 pixels (16:9). Use WebP, JPG, PNG, AVIF or GIF; use simple letters, numbers, hyphens and underscores in names.
+3. Use this template:
 
 ```markdown
 ---
 title: "What I learned building my portfolio"
 description: "A few notes on building and publishing the site."
-date: "2026-12-13"
+date: "2026-12-28"
 permalink: "my-first-post"
+image: "/blog-images/my-first-post.webp"
+imageAlt: "A notebook beside a laptop"
 ---
 
-Write the post here in Markdown.
+Write the introduction here.
+
+## First section
+
+Write the article here.
+
+![A useful screenshot](/blog-images/example.webp)
 ```
 
-The next build creates `/blog/my-first-post.html` and adds it to the blog index. Posts are ordered newest first, with eight per archive page. Keep each permalink unique and stable so links to published posts continue to work.
+| Field | Meaning |
+| --- | --- |
+| title | Article and card title; defaults to first H1 or filename |
+| description | Card excerpt; defaults to first paragraph |
+| date | Quoted YYYY-MM-DD; optional, or use a dated filename |
+| permalink | Unique stable lowercase slug with hyphens; defaults to filename |
+| image | Optional cover URL, starting with /blog-images/ |
+| imageAlt | Required if image is supplied; describe the actual image |
+
+Remove both image fields if no cover is available. A neutral text placeholder occupies the same 16:9 frame. Covers are center-cropped, not stretched, on cards and articles. The cover is also used in social sharing metadata. Inline images are separate: upload the file and use Markdown image syntax as above (or an HTTPS URL). Remove the example inline image line unless you upload that file. Paths are case-sensitive; never include /public in a public URL.
+
+The build validates local image paths, required cover alt text, dates, duplicate permalinks, empty articles and unexpected filenames. Keep the post and its images in the same commit where possible. Do not put unrelated files in posts/. A failed build leaves the previous deployment intact.
+
+Push to main, check [Actions](https://github.com/goesbypranay/goesbypranay.github.io/actions), then open [the blog](https://goesbypranay.github.io/blog.html). The example article would appear at /blog/my-first-post.html. Posts are newest first, eight per archive page. Keep published permalinks stable. No React edits are required to publish a post.
+
+For another AI: preserve the article's wording unless asked to edit it; generate the Markdown using the schema above and provide the cover separately with its exact filename. Never invent a cover path that has not been uploaded.
 
 ## Deployment
 

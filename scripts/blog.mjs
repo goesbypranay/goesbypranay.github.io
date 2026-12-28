@@ -1,4 +1,5 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { resolve, sep } from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { parse as parseYaml } from 'yaml';
 
@@ -36,7 +37,7 @@ function splitPost(source, filename) {
     throw new Error(`${filename} needs named fields such as title and description between the --- lines.`);
   }
 
-  for (const key of ['title', 'description', 'permalink', 'date']) {
+  for (const key of ['title', 'description', 'permalink', 'date', 'image', 'imageAlt']) {
     if (fields[key] != null && typeof fields[key] !== 'string') {
       throw new Error(`The ${key} in ${filename} should be text. Put it in quotes.`);
     }
@@ -59,6 +60,19 @@ function excerptFrom(tokens) {
 
   const text = inlineText(tokens[firstParagraph + 1].children);
   return text.length > 200 ? `${text.slice(0, 197).trimEnd()}…` : text;
+}
+
+function validateImage(value, filename) {
+  if (!value) return '';
+  if (!/^\/blog-images\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*\.(?:webp|png|jpe?g|avif|gif)$/i.test(value)) {
+    throw new Error(`${filename}: use /blog-images/name.webp (or png, jpg, avif, gif).`);
+  }
+  const root = resolve('public/blog-images');
+  const target = resolve('public', '.' + value);
+  if (!target.startsWith(root + sep) || !statSync(target, { throwIfNoEntry: false })?.isFile()) {
+    throw new Error(`${filename}: missing image public${value}. Upload it before publishing.`);
+  }
+  return value;
 }
 
 function readPost(filename) {
@@ -93,10 +107,28 @@ function readPost(filename) {
   const useFirstHeading = heading && (!configuredTitle || headingMarkdown === configuredTitle);
   const text = useFirstHeading ? body.slice(heading[0].length) : body;
 
+  const image = validateImage(fields.image?.trim(), filename);
+  const imageAlt = fields.imageAlt?.trim() || '';
+  if (image && !imageAlt) throw new Error(`${filename}: add imageAlt describing the featured image.`);
+  if (!image && imageAlt) throw new Error(`${filename}: imageAlt requires an image.`);
+  if (!text.trim()) throw new Error(`${filename}: article body is empty.`);
   const environment = {};
   const tokens = markdown.parse(text, environment);
+  for (const token of tokens) {
+    for (const child of token.children || []) {
+      if (child.type === 'image') {
+        const src = child.attrGet('src');
+        if (src?.startsWith('/blog-images/')) validateImage(src, filename);
+        else if (!/^https:\/\//i.test(src || '')) throw new Error(`${filename}: inline images must use /blog-images/... or an HTTPS URL.`);
+        child.attrSet('loading', 'lazy');
+        child.attrSet('decoding', 'async');
+      }
+    }
+  }
   return {
     filename,
+    image,
+    imageAlt,
     slug,
     date,
     formattedDate: parsedDate ? dateFormat.format(parsedDate) : '',
@@ -107,7 +139,7 @@ function readPost(filename) {
   };
 }
 
-function renderPage(title, content, description = '') {
+function renderPage(title, content, description = '', post = null) {
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -116,6 +148,13 @@ function renderPage(title, content, description = '') {
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#f4f2ec" />
     ${description ? `<meta name="description" content="${escape(description)}" />` : ''}
+    ${post ? `<meta property="og:type" content="article" />
+    <meta property="og:title" content="${escape(title)}" />
+    <meta property="og:description" content="${escape(description)}" />
+    <meta property="og:url" content="https://goesbypranay.github.io/blog/${post.slug}.html" />
+    <meta name="twitter:card" content="${post.image ? 'summary_large_image' : 'summary'}" />
+    ${post.image ? `<meta property="og:image" content="https://goesbypranay.github.io${escape(post.image)}" />
+    <meta property="og:image:alt" content="${escape(post.imageAlt)}" />` : ''}` : ''}
     <link rel="icon" type="image/png" href="/bench-mark.png" />
     <title>${escape(title)} | Pranay</title>
   </head>
@@ -169,9 +208,12 @@ function renderArchive(posts, page, total) {
   const cards = posts.map(post => `
     <li>
       <a class="blog-card" href="/blog/${post.slug}.html">
+        ${post.image ? `<div class="blog-card-media"><img src="${escape(post.image)}" alt="${escape(post.imageAlt)}" loading="lazy" decoding="async" /></div>` : '<div class="blog-card-media blog-card-placeholder" aria-hidden="true"><span>Workbench / Blog</span></div>'}
+        <div class="blog-card-copy">
         <h2>${escape(post.title)}</h2>
         ${post.description ? `<p>${escape(post.description)}</p>` : ''}
         ${renderDate(post)}
+        </div>
       </a>
     </li>`).join('');
 
@@ -185,7 +227,13 @@ function renderArchive(posts, page, total) {
 }
 
 export function createBlogPages() {
-  const posts = readdirSync('posts', { withFileTypes: true })
+  const files = readdirSync('posts', { withFileTypes: true });
+  for (const file of files) {
+    if (file.isFile() && !file.name.startsWith('.') && !/\.md$/i.test(file.name)) {
+      throw new Error(`Unexpected file posts/${file.name}. Save articles with a .md extension (not .md.txt).`);
+    }
+  }
+  const posts = files
     .filter(file => file.isFile() && /\.md$/i.test(file.name))
     .map(file => readPost(file.name))
     .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title) || a.slug.localeCompare(b.slug));
@@ -219,9 +267,10 @@ export function createBlogPages() {
           <h1 id="post-heading">${post.titleMarkup}</h1>
           ${renderDate(post)}
         </header>
+        ${post.image ? `<figure class="blog-featured"><img src="${escape(post.image)}" alt="${escape(post.imageAlt)}" decoding="async" /></figure>` : ''}
         <div class="journey-story blog-story">${post.body}</div>
       </article>
-    `, post.description));
+    `, post.description, post));
     entries.push(filename);
   }
 

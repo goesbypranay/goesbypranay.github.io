@@ -328,7 +328,6 @@ html { scroll-behavior: smooth; }
 .blog-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 12rem;
   gap: 1rem;
   padding: 0;
   list-style: none;
@@ -339,7 +338,7 @@ html { scroll-behavior: smooth; }
   flex-direction: column;
   gap: .5rem;
   height: 100%;
-  padding: 1.15rem 1.25rem;
+  padding: 0;
   overflow: hidden;
   color: var(--ink);
   background: #f9f7f1;
@@ -1241,3 +1240,15 @@ h2 {
 
 .profile-list button::after { content: "…" / ""; }
 .profile-list button[data-action="copy"]::after { content: "⧉" / ""; }
+
+/* Blog cover geometry is independent of the uploaded image dimensions. */
+.blog-card { gap: 0; }
+.blog-card-media { aspect-ratio: 16 / 9; width: 100%; overflow: hidden; background: #ece2d6; }
+.blog-card-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.blog-card-placeholder { display: grid; place-items: center; color: var(--muted); }
+.blog-card-placeholder span { font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+.blog-card-copy { display: flex; flex: 1; flex-direction: column; gap: .5rem; padding: 1.15rem 1.25rem; min-width: 0; }
+.blog-card h2 { display: block; overflow: visible; }
+.blog-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.blog-featured { margin: 0 auto 2rem; max-width: 60rem; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 5px; background: #ece2d6; }
+.blog-featured img { display: block; width: 100%; height: 100%; object-fit: cover; }
